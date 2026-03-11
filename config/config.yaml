@@ -1,0 +1,98 @@
+runtime:
+  db: data/tech_radar.db
+  output_dir: outputs
+  daily:
+    lookback_hours: 72
+    top_n: 8
+    timeout: 20
+  weekly:
+    lookback_days: 7
+    top_n: 8
+    timeout: 20
+    refresh: false
+
+llm:
+  enabled: true
+  provider: minimax
+  protocol: anthropic_messages
+  model: MiniMax-M2.5
+  api_key_env: MINIMAX_API_KEY
+  base_url: https://api.minimaxi.com/anthropic
+  max_output_tokens: 2400
+  anthropic_version: 2023-06-01
+  timeout: 120
+  max_candidates: 12
+  max_batch_size: 4
+  min_heuristic_score: 35
+  weight: 0.45
+
+sources:
+  - id: openai-news
+    name: OpenAI News
+    kind: feed
+    url: https://openai.com/news/rss.xml
+    tier: primary
+    category: ai
+    weight: 1.0
+    tags: [ai, models, agents]
+    max_items: 30
+
+  - id: google-research-blog
+    name: Google Research Blog
+    kind: feed
+    url: https://research.google/blog/rss/
+    tier: primary
+    category: research
+    weight: 1.0
+    tags: [research, ai]
+    max_items: 25
+
+  - id: deepmind-blog
+    name: Google DeepMind Blog
+    kind: feed
+    url: https://deepmind.google/blog/rss.xml
+    tier: primary
+    category: ai
+    weight: 1.0
+    tags: [ai, research, agents]
+    max_items: 25
+
+  - id: huggingface-blog
+    name: Hugging Face Blog
+    kind: feed
+    url: https://huggingface.co/blog/feed.xml
+    tier: primary
+    category: ai
+    weight: 0.95
+    tags: [ai, open-source, models]
+    max_items: 30
+
+  - id: cloudflare-blog
+    name: Cloudflare Blog
+    kind: feed
+    url: https://blog.cloudflare.com/rss/
+    tier: primary
+    category: infra
+    weight: 0.95
+    tags: [infra, security, edge]
+    max_items: 30
+
+  - id: vercel-blog
+    name: Vercel Blog
+    kind: feed
+    url: https://vercel.com/atom
+    tier: primary
+    category: devtools
+    weight: 0.9
+    tags: [devtools, frontend, platform]
+    max_items: 20
+
+  - id: arxiv-cs-ai-lg
+    name: arXiv cs.AI + cs.LG
+    kind: feed
+    url: https://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.LG&start=0&max_results=30&sortBy=submittedDate&sortOrder=descending
+    tier: primary
+    category: research
+    weight: 0.85
+    tags: [research, paper, ai]
+    max_items: 30
